@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import {
-    SafeAreaView,
-    ScrollView,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  SafeAreaView,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 
-const RegisterScreen = () => {
+const RegisterScreen = ({ goToLogin }: any) => {
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -135,8 +135,8 @@ const RegisterScreen = () => {
             </Text>
           </TouchableOpacity>
 
-          {/* LOGIN LINK */}
-          <TouchableOpacity>
+          {/* GO TO LOGIN */}
+          <TouchableOpacity onPress={goToLogin}>
             <Text style={styles.loginText}>
               I already have an account
             </Text>
@@ -217,6 +217,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     alignItems: 'center',
     marginTop: 10,
+
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
